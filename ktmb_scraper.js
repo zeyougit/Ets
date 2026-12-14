@@ -52,11 +52,11 @@ async function sendTelegram(message) {
 
   // ▪ Select year 2026
   await page.waitForSelector(".lightpick__select-years");
-  await page.select(".lightpick__select-years", "2026");
+  await page.select(".lightpick__select-years", "2027");
 
   // ▪ Select month = 2 (March, but UI is zero-indexed)
   await page.waitForSelector(".lightpick__select-months");
-  await page.select(".lightpick__select-months", "9");
+  await page.select(".lightpick__select-months", "1");
 
   // ▪ Pick date 24
   const daySelector =
