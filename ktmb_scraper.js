@@ -3,21 +3,23 @@
 
 import puppeteer from "puppeteer";
 
-const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+// Telegram configuration
+const BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN";
+const CHAT_ID = "YOUR_TELEGRAM_CHAT_ID";
 
-const FROM_STATION = process.env.KTMB_FROM || "36000"; // Kulai
-const TO_STATION = process.env.KTMB_TO || "20400";     // Kajang
+// KTMB route
+const FROM_STATION = "36000"; // Kulai
+const TO_STATION = "20400";   // Kajang
 
-const TARGET_YEAR = process.env.KTMB_YEAR || "2027";
-const TARGET_MONTH_IDX = process.env.KTMB_MONTH_IDX || "1";
-// 0 = January, 1 = February, 2 = March
+// Travel date
+const TARGET_YEAR = "2027";
+const TARGET_MONTH_IDX = "1"; // 0 = January, 1 = February
+const TARGET_DAY = "8";
 
-const TARGET_DAY = process.env.KTMB_DAY || "8";
-
+// Seat availability thresholds
 const THRESHOLDS = {
-  gold: Number(process.env.KTMB_GOLD_MIN_SEATS || "2"),
-  platinum: Number(process.env.KTMB_PLATINUM_MIN_SEATS || "4"),
+  gold: 2,
+  platinum: 4,
 };
 
 if (!BOT_TOKEN || !CHAT_ID) {
