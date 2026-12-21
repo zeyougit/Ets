@@ -8,7 +8,7 @@ const FROM_STATION = process.env.KTMB_FROM || "36000"; // Kulai
 const TO_STATION = process.env.KTMB_TO || "20400";     // Kajang
 const TARGET_YEAR = process.env.KTMB_YEAR || "2027";
 const TARGET_MONTH_IDX = process.env.KTMB_MONTH_IDX || "1"; // 0 = Jan, 1 = Feb
-const TARGET_DAY = process.env.KTMB_DAY || "2";
+const TARGET_DAY = process.env.KTMB_DAY || "8";
 
 const THRESHOLDS = {
   gold: Number(process.env.KTMB_GOLD_MIN_SEATS || "2"),
@@ -113,11 +113,39 @@ async function selectLightpickOption(page, selector, value) {
       throw new Error(`Could not find available day "${TARGET_DAY}" in Lightpick.`);
     }
 
-    // Confirm date if button is present
+    // Confirm date only if the picker button is actually visible and clickable
     const confirmBtn = await page.$(".picker-btn");
     if (confirmBtn) {
-      await confirmBtn.click();
+      const box = await confirmBtn.boundingBox();
+      const isVisible = await page.evaluate((el) => {
+        if (!el || !el.isConnected) return false;
+        const style = window.getComputedStyle(el);
+        return (
+          style.display !== "none" &&
+          style.visibility !== "hidden" &&
+          Number(style.opacity) > 0 &&
+          !el.disabled
+        );
+      }, confirmBtn);
+
+      if (box && isVisible) {
+        await confirmBtn.scrollIntoViewIfNeeded();
+        await confirmBtn.click();
+      } else {
+        await page.evaluate((el) => el?.click(), confirmBtn);
+      }
+      await confirmBtn.dispose();
     }
+
+    // Wait for picker to close if day selection already dismissed it
+    await page
+      .waitForFunction(() => {
+        const picker = document.querySelector(".lightpick");
+        if (!picker) return true;
+        const style = window.getComputedStyle(picker);
+        return style.display === "none" || picker.classList.contains("is-hidden");
+      }, { timeout: 5000 })
+      .catch(() => {});
 
     // Scroll top and submit
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "auto" }));
