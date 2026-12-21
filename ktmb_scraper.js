@@ -4,8 +4,8 @@
 import puppeteer from "puppeteer";
 
 // Telegram configuration
-const BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN";
-const CHAT_ID = "YOUR_TELEGRAM_CHAT_ID";
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 // KTMB route
 const FROM_STATION = "36000"; // Kulai
@@ -14,7 +14,7 @@ const TO_STATION = "20400";   // Kajang
 // Travel date
 const TARGET_YEAR = "2027";
 const TARGET_MONTH_IDX = "1"; // 0 = January, 1 = February
-const TARGET_DAY = "8";
+const TARGET_DAY = "2";
 
 // Seat thresholds
 const THRESHOLDS = {
