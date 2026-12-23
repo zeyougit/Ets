@@ -8,13 +8,13 @@ const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 // KTMB route
-const FROM_STATION = "36000"; // Kulai
-const TO_STATION = "20400";   // Kajang
+const FROM_STATION = "20400"; // Kajang
+const TO_STATION = "36000";   // Kulai
 
 // Travel date
-const TARGET_YEAR = "2027";
-const TARGET_MONTH_IDX = "1"; // 0 = January, 1 = February
-const TARGET_DAY = "2";
+const TARGET_YEAR = "2026";
+const TARGET_MONTH_IDX = "11"; // 0 = January, 1 = February
+const TARGET_DAY = "27";
 
 // Seat thresholds
 const THRESHOLDS = {
